@@ -10,12 +10,12 @@ from sklearn.metrics import mean_squared_error
 from sklearn import metrics
 import numpy as np
 import csv
-
+import tensorflow as tf
 
 def root_mean_squared_error(y_true, y_pred):
-    return K.sqrt(K.mean(K.square(y_pred - y_true)))
+    return tf.sqrt(tf.reduce_mean(tf.square(y_pred - y_true)))
 
-dataset = np.loadtxt("YMCA5.csv", delimiter=",", skiprows=1)
+dataset = np.loadtxt("nasa_data.csv", delimiter=",", skiprows=1)
 dataset = dataset.astype('float32')
 # normalize the dataset
 # scaler = MinMaxScaler(feature_range=(0, 1))

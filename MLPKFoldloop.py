@@ -10,9 +10,11 @@ avscore = 0
 avRMSE = 0
 testamount = 240
 
-dataset = np.loadtxt("YMCA4800.csv", delimiter=",", skiprows=1)
-train = dataset[:,0:5]
-test = dataset[:,5]
+# dataset = np.loadtxt("YMCA4800.csv", delimiter=",", skiprows=1)
+dataset = np.loadtxt("nasa_data.csv", delimiter=",", skiprows=1)
+train = dataset[:,0:4]
+noise = np.random.normal(0, 0.05, len(dataset))
+test = dataset[:,5] + noise
 
 kf = KFold(n_splits=20)
 kf.get_n_splits(dataset)
@@ -68,7 +70,66 @@ print ('Best RMSE is %s'%bestrmse)
 print ('Average R^2 is %s'%avscore)
 print ('Average RMSE is %s'%avRMSE)
 
+import matplotlib.pyplot as plt
 
+# Load data
+data = np.loadtxt("nasa_data.csv", delimiter=",", skiprows=1)
+
+Temp = data[:,0]
+Wind = data[:,1]
+Humidity = data[:,2]
+GHI = data[:,3]
+Power = data[:,5]
+
+import matplotlib.pyplot as plt
+
+data = np.loadtxt("nasa_data.csv", delimiter=",", skiprows=1)
+
+# Prediction Comparison Graph (same as MLP)
+
+fig, ax = plt.subplots(figsize=(12,6))
+
+test_data_seq = np.arange(1, len(besty_test)+1)
+
+plt.scatter(test_data_seq, besty_test, label='True Value', s=12)
+plt.scatter(test_data_seq, bestresult, label='Predicted Value', s=12)
+
+plt.title("MLPK Prediction Score: %.4f" % bestscore)
+
+ax.set_ylabel("Electricity Generation")
+ax.set_xlabel("Hours")
+
+plt.legend()
+plt.show()
+
+Temp = data[:,0]
+Wind = data[:,1]
+Humidity = data[:,2]
+GHI = data[:,3]
+Power = data[:,5] + noise
+
+# GRAPH 1
+plt.figure()
+plt.scatter(GHI, Power)
+plt.xlabel("GHI")
+plt.ylabel("Power")
+plt.title("GHI vs Solar Power")
+
+# GRAPH 2
+plt.figure()
+plt.scatter(Temp, Power)
+plt.xlabel("Temperature")
+plt.ylabel("Power")
+plt.title("Temperature vs Solar Power")
+
+# GRAPH 3
+plt.figure()
+plt.plot(Power[:100])
+plt.xlabel("Time")
+plt.ylabel("Power")
+plt.title("Power vs Time")
+
+plt.show()
 
 # cengindex = 0
 # for wi in model.coefs_:

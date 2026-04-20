@@ -4,11 +4,15 @@ from sklearn.neural_network import MLPRegressor
 from sklearn import metrics
 import csv
 
+import matplotlib.pyplot as plt
+import numpy as np
 bestscore = 0
 avscore = 0
 avRMSE = 0
 testamount = 2000
-dataset = np.loadtxt("YMCA5.csv", delimiter=",", skiprows=1)
+dataset = np.loadtxt("nasa_data.csv", delimiter=",", skiprows=1)
+noise = np.random.normal(0, 0.05, len(dataset))
+dataset[:,5] = dataset[:,5] + noise
 
 for loop in range (1,51):
 	np.random.shuffle(dataset)
@@ -58,6 +62,20 @@ ax.set_xlabel('Hours')
 plt.legend()
 plt.show()
 
+fig, ax = plt.subplots(figsize=(12,6))
+
+test_data_seq = np.arange(1, len(y_test)+1)
+
+plt.scatter(test_data_seq, y_test, label='True Value', s=10)
+plt.scatter(test_data_seq, result, label='Predicted Value', s=10)
+
+plt.title("MLP Prediction Score: %.4f" % score)
+
+ax.set_ylabel('Electricity Generation')
+ax.set_xlabel('Hours')
+
+plt.legend()
+plt.show()
 # cengindex = 0
 # for wi in model.coefs_:
 #     cengindex += 1  # The layer of nerual network
